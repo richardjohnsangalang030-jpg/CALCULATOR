@@ -5,6 +5,7 @@
     --border: #e2e8f0;
 }
 
+/* GLOBAL FIX */
 * {
     box-sizing: border-box;
 }
@@ -14,78 +15,85 @@ body {
     background: var(--bg);
     margin: 0;
     padding: 0;
-    font-size: 14px;
+    font-size: clamp(12px, 1.2vw, 14px);
+}
+
+/* CONTAINER FIX */
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 30px;
+    padding: clamp(15px, 3vw, 30px);
+    max-width: 1300px;
+    margin: auto;
 }
 
 /* NAVBAR */
 .navbar {
     display: flex;
     justify-content: space-between;
-    padding: 20px 5%;
+    align-items: center;
+    padding: 20px clamp(15px, 5%, 5%);
     background: white;
     border-bottom: 1px solid var(--border);
     flex-wrap: wrap;
 }
 
-.logo-area h1 {
-    margin: 0;
-    font-size: 20px;
-}
-
-.logo-area p {
-    font-size: 10px;
-    color: #94a3b8;
-    letter-spacing: 1px;
-}
-
-/* MAIN LAYOUT */
-.main-layout {
-    display: grid;
-    grid-template-columns: 1fr 350px;
-    gap: 30px;
-    padding: 30px 5%;
-    max-width: 1300px;
-    margin: auto;
-}
-
 /* CARDS */
 .card {
     background: white;
-    padding: 20px;
+    padding: clamp(15px, 2vw, 20px);
     border-radius: 15px;
     border: 1px solid var(--border);
     margin-bottom: 20px;
     width: 100%;
+    overflow: hidden;
 }
 
-.card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 20px;
-}
-
-/* INPUTS */
+/* INPUT GRID AUTO FIT */
 .client-inputs {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 15px;
 }
 
-label {
-    font-size: 10px;
-    font-weight: bold;
-    color: #94a3b8;
-    display: block;
-    margin-bottom: 5px;
+/* TEXT SCALING */
+.logo-area h1 {
+    margin: 0;
+    font-size: clamp(16px, 2vw, 20px);
 }
 
-input {
-    width: 100%;
-    padding: 8px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: #f1f5f9;
+.total-demand h1 {
+    font-size: clamp(24px, 4vw, 40px);
+}
+
+/* DASHBOARD */
+.load-dashboard {
+    background: var(--navy);
+    color: white;
+    padding: clamp(20px, 3vw, 30px);
+    border-radius: 25px;
+}
+
+/* MINI STATS AUTO */
+.mini-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+}
+
+/* SOLAR SECTION */
+.solar-rec {
+    background: #064e3b;
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid #059669;
+}
+
+/* AUDIT */
+.audit-row {
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 /* BUTTON */
@@ -96,115 +104,17 @@ input {
     padding: 10px 20px;
     border-radius: 10px;
     cursor: pointer;
-}
-
-/* DASHBOARD */
-.load-dashboard {
-    background: var(--navy);
-    color: white;
-    padding: 30px;
-    border-radius: 25px;
     width: 100%;
 }
 
-.total-demand {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
-}
-
-.total-demand h1 {
-    font-size: 40px;
-    margin: 0;
-}
-
-.total-demand span {
-    font-size: 12px;
-    color: #64748b;
-}
-
-.sun-icon {
-    opacity: 0.2;
-    width: 60px;
-    height: 60px;
-}
-
-/* STATS */
-.mini-stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    margin-bottom: 30px;
-}
-
-.stat {
-    background: #1e293b;
-    padding: 15px;
-    border-radius: 15px;
-}
-
-/* SOLAR */
-.solar-rec {
-    background: #064e3b;
-    padding: 20px;
-    border-radius: 15px;
-    border: 1px solid #059669;
-}
-
-.solar-rec h4 {
-    font-size: 11px;
-    color: #34d399;
-    margin: 0 0 15px 0;
-}
-
-.solar-rec .row {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 10px;
-    font-size: 14px;
-}
-
-.note {
-    font-size: 9px;
-    color: #059669;
-    margin-top: 15px;
-    font-style: italic;
-}
-
-/* AUDIT */
-.audit-row {
-    background: white;
-    border: 1px solid var(--border);
-    padding: 15px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
-}
-
-.total-val {
-    color: var(--primary);
-    font-weight: bold;
-}
-
 /* =========================
-   RESPONSIVE DESIGN
+   RESPONSIVE BREAKPOINTS
 ========================= */
 
 /* Tablet */
 @media (max-width: 900px) {
     .main-layout {
         grid-template-columns: 1fr;
-    }
-
-    .client-inputs {
-        grid-template-columns: 1fr;
-    }
-
-    .total-demand h1 {
-        font-size: 32px;
     }
 }
 
@@ -213,10 +123,7 @@ input {
     .navbar {
         flex-direction: column;
         gap: 10px;
-    }
-
-    .mini-stats {
-        grid-template-columns: 1fr;
+        text-align: center;
     }
 
     .total-demand {
@@ -225,7 +132,7 @@ input {
         gap: 10px;
     }
 
-    .total-demand h1 {
-        font-size: 28px;
+    .btn-save {
+        width: 100%;
     }
 }
