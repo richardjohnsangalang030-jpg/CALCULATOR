@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetZero PH - Appliance Consumption Calculator</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #10b981;
+            --navy: #0f172a;
+            --navy-light: #1e293b;
+            --bg: #f8fafc;
+            --border: #e2e8f0;
+            --text-muted: #64748b;
+        }
+
+        body { 
+            font-family: 'Inter', system-ui, -apple-system, sans-serif; 
+            background: var(--bg); 
+            margin: 0; 
+            color: #1e293b;
+        }
+
+        /* Header Design */
+        .navbar { 
+            display: flex; 
+            justify-content: space-between; 
+            padding: 15px 5%; 
+            background: white; 
+            border-bottom: 1px solid var(--border); 
+            align-items: center;
+        }
+        .logo-area h1 { margin: 0; font-size: 18px; color: var(--navy); }
+        .logo-area p { font-size: 9px; color: var(--text-muted); letter-spacing: 1px; font-weight: bold; margin: 0; }
+
+        .admin-info { text-align: right; }
+        .role { display: block; font-size: 9px; font-weight: 800; color: var(--primary); }
+        .user-name { font-size: 13px; font-weight: 600; }
+
+        /* Main Layout */
+        .container { 
+            display: grid; 
+            grid-template-columns: 1fr 400px; 
+            gap: 30px; 
+            padding: 30px 5%; 
+            max-width: 1400px; 
+            margin: auto; 
+        }
+
+        /* Client & Appliance Cards */
+        .card { 
+            background: white; 
+            padding: 25px; 
+            border-radius: 20px; 
+            border: 1px solid var(--border); 
+            margin-bottom: 25px; 
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+        }
+        .input-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 15px; }
+        label { font-size: 10px; font-weight: 800; color: var(--text-muted); margin-bottom: 5px; display: block; text-transform: uppercase; }
+        input { 
+            width: 100%; 
+            padding: 10px; 
+            border: 1px solid var(--border); 
+            border-radius: 8px; 
+            background: #f1f5f9; 
+            box-sizing: border-box;
+            font-size: 13px;
+        }
+
+        .btn-add {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        /* Appliance Row */
+        .appliance-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr auto;
+            gap: 15px;
+            align-items: center;
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 10px;
+        }
+        .total-row-kwh { color: var(--primary); font-weight: bold; text-align: right; }
+
+        /* Dashboard Sidebar */
+        .dashboard { 
+            background: var(--navy); 
+            color: white; 
+            padding: 35px; 
+            border-radius: 25px; 
+            position: sticky; 
+            top: 20px; 
+            height: fit-content;
+        }
+        .total-display h1 { font-size: 48px; margin: 10px 0; font-weight: 700; }
+        .total-display h1 span { font-size: 14px; color: #94a3b8; }
+
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 25px 0; }
+        .stat-box { background: var(--navy-light); padding: 15px; border-radius: 15px; }
+
+        .rec-box { 
+            background: #064e3b; 
+            border: 1px solid #059669; 
+            padding: 20px; 
+            border-radius: 18px; 
+        }
+        .rec-box h4 { font-size: 11px; color: #34d399; margin: 0 0 15px 0; display: flex; align-items: center; gap: 8px; }
+        .rec-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; }
+        .rec-row b { font-size: 18px; color: #34d399; }
+        
+        .btn-delete { background: none; border: none; color: #fca5a5; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo-area">
+            <h1>NetZero PH</h1>
+            <p>SOLAR ENGINEERING • ABUCAY, BATAAN</p>
+        </div>
+        <div class="admin-info">
+            <span class="role">SUPER ADMIN</span>
+            <span class="user-name">Sangalang, Richard John O.</span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="left-content">
+            <!-- Client Information -->
+            <section class="card">
+                <h3>Client Information</h3>
+                <div class="input-group">
+                    <div>
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Enter Client Name">
+                    </div>
+                    <div>
+                        <label>Email Address</label>
+                        <input type="email" placeholder="client@example.com">
+                    </div>
+                    <div>
+                        <label>Contact Number</label>
+                        <input type="text" placeholder="09xxxxxxxxx">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Appliance Calculator -->
+            <section class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3>Appliance Consumption Audit</h3>
+                </div>
+                
+                <div id="appliance-list">
+                    <!-- Default Header Labels -->
+                    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr auto; gap: 15px; padding: 0 15px 10px 15px;">
+                        <label>Appliance Name</label>
+                        <label>Watts</label>
+                        <label>Qty</label>
+                        <label>Hrs/Day</label>
+                        <label style="text-align: right;">Total kWh</label>
+                        <div></div>
+                    </div>
+
+                    <!-- Initial Rows -->
+                    <div class="appliance-row">
+                        <input type="text" value="Air Conditioner (1.0 HP)" class="name-in">
+                        <input type="number" value="950" class="watt-in" oninput="calculate()">
+                        <input type="number" value="1" class="qty-in" oninput="calculate()">
+                        <input type="number" value="4" class="hrs-in" oninput="calculate()">
+                        <div class="total-row-kwh">3.80 kWh</div>
+                        <button class="btn-delete" onclick="removeRow(this)"><i data-lucide="trash-2"></i></button>
+                    </div>
+                </div>
+
+                <button class="btn-add" onclick="addRow()">+ Add New Appliance</button>
+            </section>
+        </div>
+
+        <!-- Sidebar Calculation -->
+        <aside class="dashboard">
+            <div class="total-display">
+                <p style="font-size: 11px; color: #94a3b8; font-weight: bold; letter-spacing: 1px;">TOTAL DAILY DEMAND</p>
+                <h1 id="total-daily-kwh">4.00 <span>KWH / DAY</span></h1>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <label>Peak Load</label>
+                    <p id="peak-load-val" style="font-size: 20px; font-weight: bold; margin: 5px 0 0 0;">1,000W</p>
+                </div>
+                <div class="stat-box">
+                    <label>Est. Monthly</label>
+                    <p id="monthly-kwh-val" style="font-size: 20px; font-weight: bold; margin: 5px 0 0 0;">120 kWh</p>
+                </div>
+            </div>
+
+            <div class="rec-box">
+                <h4><i data-lucide="zap" size="14" fill="currentColor"></i> SOLAR RECOMMENDATIONS</h4>
+                <div class="rec-row">
+                    <span>Min. Inverter Size</span>
+                    <b id="inverter-val">1.5 kW</b>
+                </div>
+                <div class="rec-row">
+                    <span>Suggested PV Array</span>
+                    <b id="pv-val">1,111 Wp</b>
+                </div>
+                <p style="font-size: 9px; color: #34d399; font-style: italic; margin-top: 15px; opacity: 0.8;">
+                    * Based on 4.5 peak sun hours with a 25% system safety factor.
+                </p>
+            </div>
+            
+            <button class="btn-add" style="margin-top: 25px; background: white; color: var(--navy);">Generate Final Report</button>
+        </aside>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function addRow() {
+            const list = document.getElementById('appliance-list');
+            const newRow = document.createElement('div');
+            newRow.className = 'appliance-row';
+            newRow.innerHTML = `
+                <input type="text" placeholder="Appliance Name" class="name-in">
+                <input type="number" value="0" class="watt-in" oninput="calculate()">
+                <input type="number" value="1" class="qty-in" oninput="calculate()">
+                <input type="number" value="1" class="hrs-in" oninput="calculate()">
+                <div class="total-row-kwh">0.00 kWh</div>
+                <button class="btn-delete" onclick="removeRow(this)"><i data-lucide="trash-2"></i></button>
+            `;
+            list.appendChild(newRow);
+            lucide.createIcons();
+            calculate();
+        }
+
+        function removeRow(btn) {
+            btn.parentElement.remove();
+            calculate();
+        }
+
+        function calculate() {
+            let totalDailyWh = 0;
+            let totalPeakW = 0;
+
+            const rows = document.querySelectorAll('.appliance-row');
+            rows.forEach(row => {
+                const w = parseFloat(row.querySelector('.watt-in').value) || 0;
+                const q = parseFloat(row.querySelector('.qty-in').value) || 0;
+                const h = parseFloat(row.querySelector('.hrs-in').value) || 0;
+
+                const rowWh = w * q * h;
+                const rowKwh = rowWh / 1000;
+                
+                row.querySelector('.total-row-kwh').innerText = rowKwh.toFixed(2) + " kWh";
+                
+                totalDailyWh += rowWh;
+                totalPeakW += (w * q);
+            });
+
+            const dailyKwh = totalDailyWh / 1000;
+            const safetyFactor = 1.25; // 25% safety factor
+            const sunHours = 4.5;
+
+            // Update UI Dashboard
+            document.getElementById('total-daily-kwh').innerHTML = dailyKwh.toFixed(2) + " <span>KWH / DAY</span>";
+            document.getElementById('peak-load-val').innerText = totalPeakW.toLocaleString() + "W";
+            document.getElementById('monthly-kwh-val').innerText = (dailyKwh * 30).toFixed(0) + " kWh";
+            
+            // Solar Math
+            const minInverter = (totalPeakW / 1000) * safetyFactor;
+            const suggestedPv = (totalDailyWh * safetyFactor) / sunHours;
+
+            document.getElementById('inverter-val').innerText = minInverter.toFixed(1) + " kW";
+            document.getElementById('pv-val').innerText = Math.round(suggestedPv).toLocaleString() + " Wp";
+        }
+
+        // Run calculation on start
+        calculate();
+    </script>
+</body>
+</html>

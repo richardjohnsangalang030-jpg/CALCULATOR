@@ -1,0 +1,41 @@
+:root {
+    --primary: #10b981;
+    --navy: #0f172a;
+    --bg: #f8fafc;
+    --border: #e2e8f0;
+}
+
+body { font-family: sans-serif; background: var(--bg); margin: 0; padding: 0; }
+
+.navbar { display: flex; justify-content: space-between; padding: 20px 5%; background: white; border-bottom: 1px solid var(--border); }
+.logo-area h1 { margin: 0; font-size: 20px; }
+.logo-area p { font-size: 10px; color: #94a3b8; letter-spacing: 1px; }
+
+.main-layout { display: grid; grid-template-columns: 1fr 350px; gap: 30px; padding: 30px 5%; max-width: 1300px; margin: auto; }
+
+.card { background: white; padding: 20px; border-radius: 15px; border: 1px solid var(--border); margin-bottom: 20px; }
+.card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+.client-inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+label { font-size: 10px; font-weight: bold; color: #94a3b8; display: block; margin-bottom: 5px; }
+input { width: 100%; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: #f1f5f9; }
+
+.btn-save { background: var(--navy); color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; }
+
+/* Dashboard Sidebar */
+.load-dashboard { background: var(--navy); color: white; padding: 30px; border-radius: 25px; }
+.total-demand { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.total-demand h1 { font-size: 40px; margin: 0; }
+.total-demand span { font-size: 12px; color: #64748b; }
+.sun-icon { opacity: 0.2; width: 60px; height: 60px; }
+
+.mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px; }
+.stat { background: #1e293b; padding: 15px; border-radius: 15px; }
+
+.solar-rec { background: #064e3b; padding: 20px; border-radius: 15px; border: 1px solid #059669; }
+.solar-rec h4 { font-size: 11px; color: #34d399; margin: 0 0 15px 0; }
+.solar-rec .row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; }
+.note { font-size: 9px; color: #059669; margin-top: 15px; font-style: italic; }
+
+/* Audit Rows */
+.audit-row { background: white; border: 1px solid var(--border); padding: 15px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.total-val { color: var(--primary); font-weight: bold; }
